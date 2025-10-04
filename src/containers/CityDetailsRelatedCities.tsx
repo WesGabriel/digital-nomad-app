@@ -6,12 +6,10 @@ import { City } from "../data/types";
 import { useRelatedCities } from "../data/useRelatedCities";
 import { useAppTheme } from "../theme/useAppTheme";
 
-type CityDetailsRelatedCitiesProp = Pick<City, "relatedCitiesIds">;
+type CityDetailsRelatedCitiesProp = Pick<City, "id">;
 
-export function CityDetailsRelatedCities({
-  relatedCitiesIds,
-}: CityDetailsRelatedCitiesProp) {
-  const cities = useRelatedCities(relatedCitiesIds);
+export function CityDetailsRelatedCities({ id }: CityDetailsRelatedCitiesProp) {
+  const { data: cities } = useRelatedCities(id);
   const { spacing } = useAppTheme();
   const { width, height } = useWindowDimensions();
 
@@ -31,7 +29,7 @@ export function CityDetailsRelatedCities({
           paddingHorizontal: spacing.padding,
         }}
       >
-        {cities.map((city) => (
+        {cities?.map((city) => (
           <CityCard
             key={city.id}
             cityPreview={city}

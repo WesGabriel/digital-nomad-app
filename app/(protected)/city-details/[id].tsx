@@ -14,12 +14,28 @@ import { useSharedValue } from "react-native-reanimated";
 
 export default function CityDetails() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const city = useCityDetails(id);
+  const { data: city, isLoading, error } = useCityDetails(id);
   const bottomSheetIsOpen = useSharedValue(false);
 
   const toggleBottomSheet = () => {
     bottomSheetIsOpen.value = !bottomSheetIsOpen.value;
   };
+
+  if (isLoading) {
+    return (
+      <Screen flex={1}>
+        <Text>Loading...</Text>
+      </Screen>
+    );
+  }
+
+  if (error) {
+    return (
+      <Screen flex={1}>
+        <Text>Error: {error.message}</Text>
+      </Screen>
+    );
+  }
 
   if (!city) {
     return (
@@ -33,8 +49,8 @@ export default function CityDetails() {
     <>
       <Screen style={{ paddingHorizontal: 0 }} scrollable>
         <CityDetailsHeader
-          id={city?.id}
-          categories={city?.categories}
+          id={city.id}
+          categories={city?.categories ?? []}
           coverImage={city?.coverImage}
         />
         <CityDetailsInfo
@@ -51,7 +67,7 @@ export default function CityDetails() {
           <CityDetailsMap location={city?.location} />
         </Pressable>
         <Divider paddingHorizontal="padding" />
-        <CityDetailsRelatedCities relatedCitiesIds={city.relatedCitiesIds} />
+        <CityDetailsRelatedCities id={city?.id} />
       </Screen>
       <BottomSheetMap
         location={city.location}

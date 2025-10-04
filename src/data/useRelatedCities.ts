@@ -1,6 +1,6 @@
-import { cities } from "./cities";
-import { CityPreview } from "./types";
+import { supabaseService } from "../supabase/supabaseService";
+import { useFetchData } from "./useFetchData";
 
-export function useRelatedCities(relatedCitiesIds: string[]): CityPreview[] {
-  return cities.filter((city) => relatedCitiesIds.includes(city.id));
+export function useRelatedCities(cityId: string) {
+  return useFetchData(() => supabaseService.getRelatedCities(cityId));
 }

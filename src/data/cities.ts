@@ -1,7 +1,7 @@
-import { City, CityPreview } from "./types";
 import { categories } from "./categories";
+import { City, CityPreview } from "./types";
 
-export const cities: City[] = [
+export const cities: (City & { relatedCitiesIds: string[] })[] = [
   {
     id: "rio-de-janeiro",
     name: "Rio de Janeiro",

@@ -5,7 +5,7 @@ import { SearchInput } from "../components/SearchInput";
 import { Category } from "../data/types";
 
 type CityFiltersProps = {
-  categories: Category[];
+  categories?: Category[];
   cityName: string;
   selectedCategoryId: string | null;
   onChangeCityName: (cityName: string) => void;
@@ -36,7 +36,7 @@ export function CityFilters({
           mt="s16"
           paddingHorizontal="padding"
         >
-          {categories.map((category) => (
+          {categories?.map((category) => (
             <CategoryPill
               key={category.id}
               isActive={category.id === selectedCategoryId}
